@@ -15,3 +15,9 @@ func GetComponents(path string) []string {
 
 func DlvBreak() {
 }
+
+func CopySlice(in []string) []string {
+	result := make([]string, len(in))
+	copy(result, in)
+	return result
+}

@@ -45,15 +45,15 @@ func doCAT() {
 	var offset int64
 	for {
 		n, err := stream.ReadAt(buf, offset)
-		if err == io.EOF {
-			break
-		}
-
-		if err != nil {
+		if err != nil && err != io.EOF {
 			kingpin.FatalIfError(err, "Can not read files")
 		}
 
 		fd.Write(buf[:n])
+		if n == 0 || err == io.EOF {
+			break
+		}
+
 		offset += int64(n)
 	}
 }

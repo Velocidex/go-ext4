@@ -5,7 +5,6 @@ import (
 	"encoding/hex"
 	"encoding/json"
 	"fmt"
-	"io/ioutil"
 	"os"
 	"os/exec"
 	"path/filepath"
@@ -38,7 +37,7 @@ func (self *EXT4TestSuite) SetupTest() {
 	self.binary, _ = filepath.Abs(binaries[0])
 	fmt.Printf("Found binary %v\n", self.binary)
 
-	self.tmpdir, err = ioutil.TempDir("", "tmp")
+	self.tmpdir, err = os.MkdirTemp("", "tmp")
 	assert.NoError(self.T(), err)
 }
 

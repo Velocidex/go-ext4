@@ -49,7 +49,7 @@ func (self *EXT4Context) OpenInodeWithPath(components []string) (*Inode, error) 
 		}
 
 		next_inode.name = next_dir_entry.Name
-		next_inode.components = append(components[:idx], next_dir_entry.Name)
+		next_inode.components = append(CopySlice(components[:idx]), next_dir_entry.Name)
 		next_inode.inode = next_dir_entry.Inode
 
 		inode = next_inode

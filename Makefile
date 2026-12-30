@@ -8,7 +8,7 @@ windows:
 	    -o goext4.exe ./bin/*.go
 
 generate:
-	cd parser/ && binparsegen conversion.spec.yaml > ext4_gen.go
+	cd parser/ && binparsegen conversion.spec.yaml | gofmt > ext4_gen.go
 
 test:
-	go test -v ./...
+	TZ=Z go test -v ./...
